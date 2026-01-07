@@ -35,10 +35,18 @@ public class AdminTest extends BaseTest {
     @Test(priority = 1, description = "Verify admin page is accessible")
     public void testAdminPageAccessible() {
         driver.get(ConfigReader.getBaseUrl() + "/admin/products");
+        
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        
         AdminPage adminPage = new AdminPage(driver);
         
-        Assert.assertTrue(driver.getCurrentUrl().contains("/admin/products"), 
-            "Should be on admin products page");
+        String currentUrl = driver.getCurrentUrl();
+        Assert.assertTrue(currentUrl.contains("/admin/products"), 
+            "Should be on admin products page. Current URL: " + currentUrl);
     }
 
     @Test(priority = 2, description = "Test add product functionality")

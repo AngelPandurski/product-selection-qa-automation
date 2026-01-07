@@ -9,9 +9,6 @@ import java.util.List;
 
 public class AdminPage extends BasePage {
 
-    @FindBy(xpath = "//button[contains(text(), 'Add Product')]")
-    private WebElement addProductButton;
-
     @FindBy(id = "name")
     private WebElement productNameField;
 
@@ -24,7 +21,7 @@ public class AdminPage extends BasePage {
     @FindBy(id = "imageUrl")
     private WebElement imageUrlField;
 
-    @FindBy(xpath = "//button[@type='submit']")
+    @FindBy(xpath = "//button[@type='submit' and contains(text(), 'Add Product')]")
     private WebElement submitButton;
 
     @FindBy(css = ".alert-success")
@@ -33,21 +30,17 @@ public class AdminPage extends BasePage {
     @FindBy(css = ".alert-error")
     private WebElement errorMessage;
 
-    @FindBy(css = "table tbody tr")
-    private List<WebElement> productRows;
+    @FindBy(css = ".product-card")
+    private List<WebElement> productCards;
 
-    @FindBy(xpath = "//button[contains(text(), 'Delete')]")
+    @FindBy(xpath = "//button[contains(text(), 'Delete Product')]")
     private List<WebElement> deleteButtons;
 
-    @FindBy(linkText = "Notifications")
+    @FindBy(xpath = "//a[contains(@href, '/admin/notifications')]")
     private WebElement notificationsLink;
 
     public AdminPage(WebDriver driver) {
         super(driver);
-    }
-
-    public void clickAddProduct() {
-        click(addProductButton);
     }
 
     public void enterProductName(String name) {
@@ -71,7 +64,6 @@ public class AdminPage extends BasePage {
     }
 
     public void addProduct(String name, String description, String price, String imageUrl) {
-        clickAddProduct();
         enterProductName(name);
         enterDescription(description);
         enterPrice(price);
@@ -82,7 +74,7 @@ public class AdminPage extends BasePage {
     }
 
     public int getProductCount() {
-        return productRows.size();
+        return productCards.size();
     }
 
     public void deleteFirstProduct() {
